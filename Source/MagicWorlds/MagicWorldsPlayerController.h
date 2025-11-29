@@ -1,9 +1,12 @@
-// Copyright Epic Games, Inc. All Rights Reserved.
+﻿// Copyright Epic Games, Inc. All Rights Reserved.
 
 #pragma once
 
 #include "CoreMinimal.h"
 #include "GameFramework/PlayerController.h"
+
+#include "UI/UIManager.h"
+
 #include "MagicWorldsPlayerController.generated.h"
 
 class UInputMappingContext;
@@ -17,6 +20,10 @@ UCLASS(abstract)
 class AMagicWorldsPlayerController : public APlayerController
 {
 	GENERATED_BODY()
+
+public:
+	UUIManager* GetUIManager() const;
+
 	
 protected:
 
@@ -34,6 +41,9 @@ protected:
 
 	/** Pointer to the mobile controls widget */
 	TObjectPtr<UUserWidget> MobileControlsWidget;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="UI")
+	TSubclassOf<UUserWidget> LobbyWidgetClass;
 
 	/** Gameplay initialization */
 	virtual void BeginPlay() override;

@@ -1,13 +1,16 @@
-// Copyright Epic Games, Inc. All Rights Reserved.
+﻿// Copyright Epic Games, Inc. All Rights Reserved.
 
 
 #include "MagicWorldsPlayerController.h"
+
 #include "EnhancedInputSubsystems.h"
 #include "Engine/LocalPlayer.h"
 #include "InputMappingContext.h"
 #include "Blueprint/UserWidget.h"
 #include "MagicWorlds.h"
 #include "Widgets/Input/SVirtualJoystick.h"
+
+#include "Core/MWGameInstance.h"
 
 void AMagicWorldsPlayerController::BeginPlay()
 {
@@ -27,9 +30,12 @@ void AMagicWorldsPlayerController::BeginPlay()
 		} else {
 
 			UE_LOG(LogMagicWorlds, Error, TEXT("Could not spawn mobile controls widget."));
-
 		}
+	}
 
+	if (GetUIManager())
+	{
+		GetUIManager()->ShowWidget<UUserWidget>(LobbyWidgetClass);
 	}
 }
 
@@ -58,4 +64,13 @@ void AMagicWorldsPlayerController::SetupInputComponent()
 			}
 		}
 	}
+}
+
+UUIManager* AMagicWorldsPlayerController::GetUIManager() const
+{
+	if (UMWGameInstance* GI = GetGameInstance<UMWGameInstance>())
+	{
+		return GI->GetUIManager();
+	}
+	return nullptr;
 }
