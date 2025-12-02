@@ -17,6 +17,30 @@
 /**
  * 
  */
+
+DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FOnFindSessionsCompleteDelegate, bool, bWasSuccessful);
+
+USTRUCT(BlueprintType)
+struct FSessionInfo
+{
+	GENERATED_BODY()
+
+	UPROPERTY(BlueprintReadOnly)
+	FString SessionName;
+
+	UPROPERTY(BlueprintReadOnly)
+	int32 CurrentPlayers;
+
+	UPROPERTY(BlueprintReadOnly)
+	int32 MaxPlayers;
+
+	UPROPERTY(BlueprintReadOnly)
+	int32 Ping;
+
+	UPROPERTY(BlueprintReadOnly)
+	int32 SessionIndex; // To join later
+};
+
 UCLASS()
 class MAGICWORLDS_API UOnlineSystem : public UGameInstanceSubsystem
 {
@@ -29,7 +53,14 @@ public:
 	// LOGIN
 	void LoginWithDevAuth(const FString& UserId);
 
+
 	// SESSION
+	UPROPERTY(BlueprintReadOnly)
+	TArray<FSessionInfo> AvailableSessions;
+
+	UPROPERTY(BlueprintAssignable, Category = "Online")
+	FOnFindSessionsCompleteDelegate OnFindSessionsCompleted;
+
 	UFUNCTION(BlueprintCallable, Category = "Online")
 	void CreateSession(int32 NumPublicConnections = 2);
 	

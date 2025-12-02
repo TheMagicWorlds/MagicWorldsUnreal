@@ -35,7 +35,12 @@ void AMagicWorldsPlayerController::BeginPlay()
 
 	if (GetUIManager())
 	{
+		UE_LOG(LogMagicWorlds, Display, TEXT("Trying to spawning Widget."));
 		GetUIManager()->ShowWidget<UUserWidget>(LobbyWidgetClass);
+	}
+	else
+	{
+		UE_LOG(LogMagicWorlds, Error, TEXT("Could not get UI Manager."));
 	}
 }
 

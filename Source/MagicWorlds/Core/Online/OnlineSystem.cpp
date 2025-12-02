@@ -124,7 +124,7 @@ void UOnlineSystem::OnCreateSessionComplete(FName SessionName, bool bWasSuccessf
 		if (World)
 		{
 			// Change "YourMapName" to your actual multiplayer map
-			World->ServerTravel("/Game/Maps/YourMapName?listen");
+			World->ServerTravel("/Game/Worlds/School?listen");
 		}
 	}
 	else
@@ -167,6 +167,9 @@ void UOnlineSystem::OnFindSessionsComplete(bool bWasSuccessful)
 	if (!bWasSuccessful)
 	{
 		UE_LOG(LogTemp, Error, TEXT("FindSessions failed"));
+
+		OnFindSessionsCompleted.Broadcast(false);
+
 		return;
 	}
 
@@ -181,6 +184,16 @@ void UOnlineSystem::OnFindSessionsComplete(bool bWasSuccessful)
 	for (int32 i = 0; i < SessionSearch->SearchResults.Num(); i++)
 	{
 		auto& Result = SessionSearch->SearchResults[i];
+		
+		FSessionInfo SessionInfo;
+		SessionInfo.CurrentPlayers = Result.Session.NumOpenPublicConnections;
+		SessionInfo.SessionIndex= i;
+		SessionInfo.MaxPlayers = Result.Session.SessionSettings.NumPublicConnections;
+		SessionInfo.Ping = Result.PingInMs;
+		SessionInfo.SessionName = *Result.GetSessionIdStr();
+
+		AvailableSessions.Push(SessionInfo);
+
 		UE_LOG(LogTemp, Warning, TEXT("Session %d: %s | Ping: %d | Open Slots: %d/%d"),
 			i,
 			*Result.GetSessionIdStr(),
@@ -189,6 +202,8 @@ void UOnlineSystem::OnFindSessionsComplete(bool bWasSuccessful)
 			Result.Session.SessionSettings.NumPublicConnections
 		);
 	}
+
+	OnFindSessionsCompleted.Broadcast(true);
 }
 
 //
@@ -212,6 +227,12 @@ void UOnlineSystem::JoinSession(FOnlineSessionSearchResult SearchResult)
 
 void UOnlineSystem::JoinFirstSession()
 {
+	if (!GetWorld())
+	{
+		UE_LOG(LogTemp, Error, TEXT("World is invalid!"));
+		return;
+	}
+
 	if (SessionSearch.IsValid() && SessionSearch->SearchResults.Num() > 0)
 	{
 		UE_LOG(LogTemp, Warning, TEXT("Joining first session found"));

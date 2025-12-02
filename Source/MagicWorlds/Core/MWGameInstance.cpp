@@ -15,8 +15,10 @@ void UMWGameInstance::Init()
 {
 	Super::Init();
 
-	UE_LOG(LogTemp, Display, TEXT("Initializing Game Instance"));
+	UE_LOG(LogTemp, Warning, TEXT("Initializing Game Instance"));
 	UE_LOG(LogTemp, Warning, TEXT("Loading online system"));
+
+
 
 	OnlineSystem = GetSubsystem<UOnlineSystem>();
 	if (OnlineSystem)
@@ -44,4 +46,9 @@ void UMWGameInstance::Init()
 UUIManager* UMWGameInstance::GetUIManager() const
 {
 	return UIManager;
+}
+
+UOnlineSystem* UMWGameInstance::GetOnlineSystem() const
+{
+	return OnlineSystem;
 }

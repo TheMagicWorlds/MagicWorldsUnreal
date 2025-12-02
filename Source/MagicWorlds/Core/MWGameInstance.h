@@ -21,6 +21,8 @@ public:
 
 	UUIManager* GetUIManager() const;
 
+	class UOnlineSystem* GetOnlineSystem() const;
+
 protected:
 	class UOnlineSystem* OnlineSystem;
 
