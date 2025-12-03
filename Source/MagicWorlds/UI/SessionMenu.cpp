@@ -4,10 +4,12 @@
 
 #include "Components/WidgetSwitcher.h"
 #include "Components/Button.h"
+#include "Components/ListView.h"
 
 #include "MagicWorldsPlayerController.h"
 #include "Core/MWGameInstance.h"
 #include "Core/Online/OnlineSystem.h"
+#include "UI/SessionListEntry.h"
 
 void USessionMenu::NativeConstruct()
 {
@@ -109,6 +111,7 @@ void USessionMenu::HandleCreateClicked()
 	}
 
 	GI->GetOnlineSystem()->CreateSession();
+	GI->GetOnlineSystem()->OnConnectionCompleted.AddDynamic(this, &USessionMenu::DestroyUI);
 }
 
 void USessionMenu::OnSessionsFound(bool bWasSuccessful)
@@ -134,11 +137,12 @@ void USessionMenu::OnSessionsFound(bool bWasSuccessful)
 		// Atualizar sua UI aqui
 		if (GI->GetOnlineSystem())
 		{
-			int32 SessionCount = OnlineSystem->CachedSearchResults.Num();
+			int32 SessionCount = GI->GetOnlineSystem()->AvailableSessions.Num();
 			UE_LOG(LogTemp, Warning, TEXT("Found %d sessions"), SessionCount);
 
 			// Loop e cria botões/lista de sessões
 			// ...
+			RenderSessionsList(GI->GetOnlineSystem()->AvailableSessions);
 		}
 	}
 	else
@@ -147,3 +151,41 @@ void USessionMenu::OnSessionsFound(bool bWasSuccessful)
 		// Mostrar mensagem de erro na UI
 	}
 }
+
+void USessionMenu::HandleJoinSession(int32 SessionIndex)
+{
+	UE_LOG(LogTemp, Warning, TEXT("Joining session at index: %d"), SessionIndex);
+
+	UOnlineSystem* OnlineSystem = GetGameInstance()->GetSubsystem<UOnlineSystem>();
+	if (OnlineSystem)
+	{
+		OnlineSystem->JoinFirstSession();
+	}
+}
+
+void USessionMenu::RenderSessionsList(const TArray<struct FSessionInfo>& Sessions)
+{
+	if (!LV_Sessions)
+	{
+		UE_LOG(LogTemp, Error, TEXT("SessionsListView is null!"));
+		return;
+	}
+
+	// Limpar lista existente
+	LV_Sessions->ClearListItems();
+
+	// Adicionar cada sessão como um item
+	for (int32 i = 0; i < Sessions.Num(); i++)
+	{
+		USessionListEntry* Entry = NewObject<USessionListEntry>();
+		Entry->SessionData = Sessions[i];
+		Entry->SessionIndex = i;
+
+		Entry->OnJoinClicked.AddDynamic(this, &USessionMenu::HandleJoinSession);
+
+		LV_Sessions->AddItem(Entry);
+	}
+
+	UE_LOG(LogTemp, Warning, TEXT("Added %d sessions to list"), Sessions.Num());
+}
+

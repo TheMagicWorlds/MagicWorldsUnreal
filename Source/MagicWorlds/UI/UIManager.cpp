@@ -8,7 +8,15 @@ void UUIManager::HideWidget(TSubclassOf<UUserWidget> WidgetClass)
 {
 	if (UUserWidget** Found = WidgetMap.Find(WidgetClass))
 	{
-		(*Found)->RemoveFromParent();
+		UUserWidget* Widget = *Found;
+
+		if (Widget)
+		{
+			Widget->RemoveFromParent();
+			Widget->ConditionalBeginDestroy(); // destrói o widget
+		}
+
+		WidgetMap.Remove(WidgetClass); // remove do map
 	}
 }
 
@@ -16,9 +24,12 @@ void UUIManager::HideAllWidgets()
 {
 	for (auto& Pair : WidgetMap)
 	{
-		if (Pair.Value)
+		if (UUserWidget* Widget = Pair.Value)
 		{
-			Pair.Value->RemoveFromParent();
+			Widget->RemoveFromParent();
+			Widget->ConditionalBeginDestroy();
 		}
 	}
+
+	WidgetMap.Empty();
 }

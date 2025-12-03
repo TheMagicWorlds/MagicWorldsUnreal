@@ -18,7 +18,8 @@
  * 
  */
 
-DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FOnFindSessionsCompleteDelegate, bool, bWasSuccessful);
+DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FCustomOnFindSessionsCompleted, bool, bWasSuccessful);
+DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FOnConnectionCompleted, bool, bWasSuccessful);
 
 USTRUCT(BlueprintType)
 struct FSessionInfo
@@ -59,7 +60,10 @@ public:
 	TArray<FSessionInfo> AvailableSessions;
 
 	UPROPERTY(BlueprintAssignable, Category = "Online")
-	FOnFindSessionsCompleteDelegate OnFindSessionsCompleted;
+	FCustomOnFindSessionsCompleted OnFindSessionsCompleted;
+
+	UPROPERTY(BlueprintAssignable, Category = "Online")
+	FOnConnectionCompleted OnConnectionCompleted;
 
 	UFUNCTION(BlueprintCallable, Category = "Online")
 	void CreateSession(int32 NumPublicConnections = 2);

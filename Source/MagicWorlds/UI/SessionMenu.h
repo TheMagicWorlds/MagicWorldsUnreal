@@ -61,5 +61,14 @@ protected:
 	UPROPERTY(meta = (BindWidget))
 	class UButton* Btn_Create;
 
+	UPROPERTY(meta = (BindWidget))
+	class UListView* LV_Sessions;
 
+	UFUNCTION()
+	void HandleJoinSession(int32 SessionIndex);
+
+	UFUNCTION(BlueprintImplementableEvent)
+	void DestroyUI(bool bSuccess);
+
+	void RenderSessionsList(const TArray<struct FSessionInfo> &Sessions);
 };

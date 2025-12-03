@@ -21,6 +21,8 @@ public:
 
 	UUIManager* GetUIManager() const;
 
+	bool bIsInLobby;
+
 	class UOnlineSystem* GetOnlineSystem() const;
 
 protected:

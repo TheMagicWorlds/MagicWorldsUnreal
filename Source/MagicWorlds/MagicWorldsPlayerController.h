@@ -51,4 +51,7 @@ protected:
 	/** Input mapping context setup */
 	virtual void SetupInputComponent() override;
 
+	UFUNCTION()
+	void HandleConnectionCompleted(bool bSuccess);
+
 };

@@ -11,6 +11,7 @@
 #include "Widgets/Input/SVirtualJoystick.h"
 
 #include "Core/MWGameInstance.h"
+#include "Core/Online/OnlineSystem.h"
 
 void AMagicWorldsPlayerController::BeginPlay()
 {
@@ -27,20 +28,30 @@ void AMagicWorldsPlayerController::BeginPlay()
 			// add the controls to the player screen
 			MobileControlsWidget->AddToPlayerScreen(0);
 
-		} else {
+		}
+		else {
 
 			UE_LOG(LogMagicWorlds, Error, TEXT("Could not spawn mobile controls widget."));
 		}
 	}
 
-	if (GetUIManager())
+	UMWGameInstance* GI = GetGameInstance<UMWGameInstance>();
+	if (GI)
 	{
-		UE_LOG(LogMagicWorlds, Display, TEXT("Trying to spawning Widget."));
-		GetUIManager()->ShowWidget<UUserWidget>(LobbyWidgetClass);
-	}
-	else
-	{
-		UE_LOG(LogMagicWorlds, Error, TEXT("Could not get UI Manager."));
+		if (GI->bIsInLobby)
+		{
+			if (GetUIManager())
+			{
+				UE_LOG(LogMagicWorlds, Display, TEXT("Trying to spawning Widget."));
+				GetUIManager()->ShowWidget<UUserWidget>(LobbyWidgetClass);
+
+				GI->GetOnlineSystem()->OnConnectionCompleted.AddDynamic(this, &AMagicWorldsPlayerController::HandleConnectionCompleted);
+			}
+			else
+			{
+				UE_LOG(LogMagicWorlds, Error, TEXT("Could not get UI Manager."));
+			}
+		}
 	}
 }
 
@@ -68,6 +79,21 @@ void AMagicWorldsPlayerController::SetupInputComponent()
 				}
 			}
 		}
+	}
+}
+
+void AMagicWorldsPlayerController::HandleConnectionCompleted(bool bSuccess)
+{
+	UMWGameInstance* GI = GetGameInstance<UMWGameInstance>();
+	if (GI)
+	{
+		GI->bIsInLobby = false;
+		GetUIManager()->HideWidget(LobbyWidgetClass);
+		bShowMouseCursor = false;
+
+		FInputModeGameOnly InputMode;
+		InputMode.SetConsumeCaptureMouseDown(false);
+		SetInputMode(InputMode);
 	}
 }
 

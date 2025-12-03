@@ -124,7 +124,8 @@ void UOnlineSystem::OnCreateSessionComplete(FName SessionName, bool bWasSuccessf
 		if (World)
 		{
 			// Change "YourMapName" to your actual multiplayer map
-			World->ServerTravel("/Game/Worlds/School?listen");
+			World->ServerTravel("/Game/ThirdPerson/Lvl_ThirdPerson?listen");
+			OnConnectionCompleted.Broadcast(true);
 		}
 	}
 	else
@@ -262,6 +263,7 @@ void UOnlineSystem::OnJoinSessionComplete(FName SessionName, EOnJoinSessionCompl
 			if (PC)
 			{
 				PC->ClientTravel(ConnectInfo, ETravelType::TRAVEL_Absolute);
+				OnConnectionCompleted.Broadcast(true);
 			}
 		}
 		else
