@@ -18,7 +18,7 @@ void UMWGameInstance::Init()
 	UE_LOG(LogTemp, Warning, TEXT("Initializing Game Instance"));
 	UE_LOG(LogTemp, Warning, TEXT("Loading online system"));
 
-	bIsInLobby = true;
+	bIsInLobby = false;
 
 	OnlineSystem = GetSubsystem<UOnlineSystem>();
 	if (OnlineSystem)
