@@ -32,15 +32,6 @@ void UMWGameInstance::Init()
 	}
 
 	UIManager = NewObject<UUIManager>(this, UUIManager::StaticClass());
-
-	// Só cria UI quando o jogo tiver um World válido
-	/*FWorldDelegates::OnWorldInitialized.AddLambda([this](UWorld* World, const UWorld::InitializationValues IV)
-	{
-		if (LobbyMenuClass)
-		{
-			UIManager->ShowWidget<UUserWidget>(LobbyMenuClass);
-		}
-	});*/
 }
 
 UUIManager* UMWGameInstance::GetUIManager() const
