@@ -6,7 +6,7 @@ echo Running script to start DevAuthTool. (This just works with you have the env
 :: Player token
 :: set DEV_TOKEN=player1
 
-:: Caminho para o DevAuthTool
+:: Path to DevAuthTool (the one here is from my PC, please change to where your auth tool is on your pc)
 set DEVAUTH_PATH="C:\cpp-libs\EOS-SDK-47370208-Release-v1.18.1.2\SDK\Tools\EOS_DevAuthTool-win32-x64-1.2.1\EOS_DevAuthTool.exe"
 
 :: ==========================
