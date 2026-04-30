@@ -6,9 +6,6 @@
 #include "GameFramework/GameModeBase.h"
 #include "MagicWorldsGameMode.generated.h"
 
-/**
- *  Simple GameMode for a third person game
- */
 UCLASS(abstract)
 class AMagicWorldsGameMode : public AGameModeBase
 {

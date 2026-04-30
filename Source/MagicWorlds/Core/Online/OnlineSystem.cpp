@@ -123,8 +123,8 @@ void UOnlineSystem::OnCreateSessionComplete(FName SessionName, bool bWasSuccessf
 		UWorld* World = GetWorld();
 		if (World)
 		{
-			// Change "YourMapName" to your actual multiplayer map
-			World->ServerTravel("/Game/ThirdPerson/Lvl_ThirdPerson?listen");
+			// Change "YourMapName" to your actual multiplayer map (on Editor, right click on map and select option "copy package path")
+			World->ServerTravel("/Game/School_Of_Magic/Maps/School_Of_Magic_Demo?listen");
 			OnConnectionCompleted.Broadcast(true);
 		}
 	}

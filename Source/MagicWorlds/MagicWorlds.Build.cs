@@ -1,6 +1,7 @@
 ﻿// Copyright Epic Games, Inc. All Rights Reserved.
 
 using UnrealBuildTool;
+using UnrealBuildTool.Rules;
 
 public class MagicWorlds : ModuleRules
 {
@@ -19,30 +20,26 @@ public class MagicWorlds : ModuleRules
             "GameplayStateTreeModule",
             "UMG",
             "Slate",
+            "SlateCore",
             "OnlineSubsystem",
             "OnlineSubsystemUtils",
             "Sockets",
             "Networking",
-            "OnlineSubsystemEOS"
+            "OnlineSubsystemEOS",
+            "AudioCapture",      // Plugin nativo da Epic para microfone
+            "AudioCaptureCore",
+            "AudioMixer",        // Necessário para AudioCapture funcionar
+            "HTTP",              // Para chamar Whisper e a API do Einstein
+            "Json",              // Para montar e ler JSONs
+            "JsonUtilities",     // Helper de serialização JSON
+            "Media",
+            "MediaAssets"        // UMediaPlayer, UMediaTexture etc.
         });
 
         PrivateDependencyModuleNames.AddRange(new string[] { });
 
         PublicIncludePaths.AddRange(new string[] {
             "MagicWorlds",
-            "MagicWorlds/Variant_Platforming",
-            "MagicWorlds/Variant_Platforming/Animation",
-            "MagicWorlds/Variant_Combat",
-            "MagicWorlds/Variant_Combat/AI",
-            "MagicWorlds/Variant_Combat/Animation",
-            "MagicWorlds/Variant_Combat/Gameplay",
-            "MagicWorlds/Variant_Combat/Interfaces",
-            "MagicWorlds/Variant_Combat/UI",
-            "MagicWorlds/Variant_SideScrolling",
-            "MagicWorlds/Variant_SideScrolling/AI",
-            "MagicWorlds/Variant_SideScrolling/Gameplay",
-            "MagicWorlds/Variant_SideScrolling/Interfaces",
-            "MagicWorlds/Variant_SideScrolling/UI"
         });
 
         // Uncomment if you are using Slate UI

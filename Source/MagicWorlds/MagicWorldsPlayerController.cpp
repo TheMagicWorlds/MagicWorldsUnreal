@@ -13,6 +13,7 @@
 #include "Core/MWGameInstance.h"
 #include "Core/Online/OnlineSystem.h"
 
+
 void AMagicWorldsPlayerController::BeginPlay()
 {
 	Super::BeginPlay();
@@ -42,10 +43,22 @@ void AMagicWorldsPlayerController::BeginPlay()
 		{
 			if (GetUIManager())
 			{
-				UE_LOG(LogMagicWorlds, Display, TEXT("Trying to spawning Widget."));
+				UE_LOG(LogMagicWorlds, Display, TEXT("Trying to spawn widget."));
 				GetUIManager()->ShowWidget<UUserWidget>(LobbyWidgetClass);
 
 				GI->GetOnlineSystem()->OnConnectionCompleted.AddDynamic(this, &AMagicWorldsPlayerController::HandleConnectionCompleted);
+			}
+			else
+			{
+				UE_LOG(LogMagicWorlds, Error, TEXT("Could not get UI Manager."));
+			}
+		}
+		else
+		{
+			if (GetUIManager())
+			{
+				UE_LOG(LogMagicWorlds, Display, TEXT("Trying to spawn main hud widget."));
+				GetUIManager()->ShowWidget<UUserWidget>(MainHUDWidgetClass);
 			}
 			else
 			{
@@ -94,6 +107,8 @@ void AMagicWorldsPlayerController::HandleConnectionCompleted(bool bSuccess)
 		FInputModeGameOnly InputMode;
 		InputMode.SetConsumeCaptureMouseDown(false);
 		SetInputMode(InputMode);
+
+		GetUIManager()->ShowWidget<UUserWidget>(MainHUDWidgetClass);
 	}
 }
 
@@ -104,4 +119,24 @@ UUIManager* AMagicWorldsPlayerController::GetUIManager() const
 		return GI->GetUIManager();
 	}
 	return nullptr;
+}
+
+void AMagicWorldsPlayerController::NotifyPlayerEnteredBotInteractionArea(AMagicBot* Bot)
+{
+	OnPlayerEnteredBotInteractionArea.Broadcast(Bot);
+}
+
+void AMagicWorldsPlayerController::NotifyPlayerLeftBotInteractionArea(AMagicBot* Bot)
+{
+	OnPlayerLeftBotInteractionArea.Broadcast(Bot);
+}
+
+void AMagicWorldsPlayerController::NotifyOnPlayerEnteredConversation(AMagicBot* Bot)
+{
+	OnPlayerEnteredConversation.Broadcast(Bot);
+}
+
+void AMagicWorldsPlayerController::NotifyOnPlayerLeftConversation(AMagicBot* Bot)
+{
+	OnPlayerLeftConversation.Broadcast(Bot);
 }

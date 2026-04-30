@@ -11,6 +11,8 @@ class USpringArmComponent;
 class UCameraComponent;
 class UInputAction;
 struct FInputActionValue;
+class AMagicBot;
+class UVoiceComponent;
 
 DECLARE_LOG_CATEGORY_EXTERN(LogTemplateCharacter, Log, All);
 
@@ -49,10 +51,24 @@ protected:
 	UPROPERTY(EditAnywhere, Category="Input")
 	UInputAction* MouseLookAction;
 
+	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Voice")
+	UVoiceComponent* VoiceComponent;
+
+	// states
+	UPROPERTY(VisibleAnywhere, BlueprintReadWrite)
+	bool bIsInConversation = false;
+
+	UPROPERTY(VisibleAnywhere, BlueprintReadWrite)
+	bool bIsSpeaking = false;
+
 public:
 
-	/** Constructor */
 	AMagicWorldsCharacter();	
+
+	UPROPERTY(BlueprintReadWrite, Category = "Interactions")
+	AMagicBot* CurrentInteractableBot;
+
+	
 
 protected:
 

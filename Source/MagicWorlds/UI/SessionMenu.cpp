@@ -16,7 +16,7 @@ void USessionMenu::NativeConstruct()
 	AMagicWorldsPlayerController* PC = GetOwningPlayer<AMagicWorldsPlayerController>();
 	if (!PC)
 	{
-		UE_LOG(LogTemp, Error, TEXT("USessionMenu::HandleCreateClicked -> COULD NOT GET PLAYER CONTROLLER"));
+		UE_LOG(LogTemp, Error, TEXT("USessionMenu::NativeConstruct -> COULD NOT GET PLAYER CONTROLLER"));
 		return;
 	}
 

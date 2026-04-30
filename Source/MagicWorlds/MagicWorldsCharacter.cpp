@@ -1,4 +1,4 @@
-// Copyright Epic Games, Inc. All Rights Reserved.
+﻿// Copyright Epic Games, Inc. All Rights Reserved.
 
 #include "MagicWorldsCharacter.h"
 #include "Engine/LocalPlayer.h"
@@ -11,6 +11,8 @@
 #include "EnhancedInputSubsystems.h"
 #include "InputActionValue.h"
 #include "MagicWorlds.h"
+
+#include "Audio/VoiceComponent.h"
 
 AMagicWorldsCharacter::AMagicWorldsCharacter()
 {
@@ -46,8 +48,7 @@ AMagicWorldsCharacter::AMagicWorldsCharacter()
 	FollowCamera->SetupAttachment(CameraBoom, USpringArmComponent::SocketName);
 	FollowCamera->bUsePawnControlRotation = false;
 
-	// Note: The skeletal mesh and anim blueprint references on the Mesh component (inherited from Character) 
-	// are set in the derived blueprint asset named ThirdPersonCharacter (to avoid direct content references in C++)
+	VoiceComponent = CreateDefaultSubobject<UVoiceComponent>(TEXT("VoiceComponent"));
 }
 
 void AMagicWorldsCharacter::SetupPlayerInputComponent(UInputComponent* PlayerInputComponent)
@@ -131,3 +132,44 @@ void AMagicWorldsCharacter::DoJumpEnd()
 	// signal the character to stop jumping
 	StopJumping();
 }
+
+/*
+
+===========================================================================
+PASSO 5 — Como usar no Blueprint (Push to Talk)
+===========================================================================
+
+No seu PlayerCharacter Blueprint (ou no Widget Blueprint):
+
+1. No EventGraph, adicione o componente VoiceComponent ao seu Character
+   (Add Component → busque "VoiceComponent")
+
+2. Configure a tecla Push to Talk:
+   - Vá em Edit → Project Settings → Input
+   - Em Action Mappings, adicione: "PushToTalk" → tecla Espaço (ou qualquer outra)
+
+3. No EventGraph do Character:
+
+   [Event PushToTalk Pressed]
+		→ [VoiceComponent → StartRecording]
+		→ [Widget → Set Text "🔴 Ouvindo..."]
+
+   [Event PushToTalk Released]
+		→ [VoiceComponent → StopAndTranscribe]
+		→ [Widget → Set Text "⏳ Processando..."]
+
+4. Para pegar o resultado do Whisper:
+   - Clique no VoiceComponent no painel de componentes
+   - No Inspector (Detail Panel), role até "Events"
+   - Clique no "+" do evento "OnTranscriptionReady"
+   - Isso cria um nó no EventGraph automaticamente
+
+   [Event OnTranscriptionReady (TranscribedText)]
+		→ [MagicBot → SendQuestionToAPI (TranscribedText)]
+		→ [Widget → Set Text "Enviando para Einstein..."]
+
+   [Event OnTranscriptionError (ErrorMessage)]
+		→ [Widget → Set Text (ErrorMessage)]
+		→ [Print String (ErrorMessage)]   ← para debug
+
+*/
