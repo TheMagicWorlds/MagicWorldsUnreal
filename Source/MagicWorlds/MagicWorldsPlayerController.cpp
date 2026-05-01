@@ -140,3 +140,13 @@ void AMagicWorldsPlayerController::NotifyOnPlayerLeftConversation(AMagicBot* Bot
 {
 	OnPlayerLeftConversation.Broadcast(Bot);
 }
+
+void AMagicWorldsPlayerController::NotifyPlayerStartedSpeaking()
+{
+	OnPlayerStartedSpeaking.Broadcast();
+}
+
+void AMagicWorldsPlayerController::NotifyPlayerStoppedSpeaking(AMagicBot* Bot)
+{
+	OnPlayerStoppedSpeaking.Broadcast(Bot);
+}

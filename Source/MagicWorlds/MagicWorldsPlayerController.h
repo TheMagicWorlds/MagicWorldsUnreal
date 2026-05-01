@@ -18,6 +18,8 @@ DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FOnPlayerEnteredBotInteractionArea, 
 DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FOnPlayerLeftBotInteractionArea, AMagicBot*, Bot);
 DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FOnPlayerEnteredConversation, AMagicBot*, Bot);
 DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FOnPlayerLeftConversation, AMagicBot*, Bot);
+DECLARE_DYNAMIC_MULTICAST_DELEGATE(FOnPlayerStartedSpeaking);
+DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FOnPlayerStoppedSpeaking, AMagicBot*, Bot);
 
 /**
  *  Basic PlayerController class for a third person game
@@ -43,6 +45,12 @@ public:
 	UPROPERTY(BlueprintAssignable, Category = "Interaction")
 	FOnPlayerLeftConversation OnPlayerLeftConversation;
 
+	UPROPERTY(BlueprintAssignable, Category = "Interaction")
+	FOnPlayerStartedSpeaking OnPlayerStartedSpeaking;
+
+	UPROPERTY(BlueprintAssignable, Category = "Interaction")
+	FOnPlayerStoppedSpeaking OnPlayerStoppedSpeaking;
+	
 	UFUNCTION(BlueprintCallable)
 	void NotifyPlayerEnteredBotInteractionArea(AMagicBot* Bot);
 
@@ -54,6 +62,12 @@ public:
 
 	UFUNCTION(BlueprintCallable)
 	void NotifyOnPlayerLeftConversation(AMagicBot* Bot);
+
+	UFUNCTION(BlueprintCallable)
+	void NotifyPlayerStartedSpeaking();
+
+	UFUNCTION(BlueprintCallable)
+	void NotifyPlayerStoppedSpeaking(AMagicBot* Bot);
 	
 protected:
 

@@ -21,6 +21,7 @@ public:
 
 	UUIManager* GetUIManager() const;
 
+	UPROPERTY(EditDefaultsOnly, Category = "Dev")
 	bool bIsInLobby;
 
 	class UOnlineSystem* GetOnlineSystem() const;
